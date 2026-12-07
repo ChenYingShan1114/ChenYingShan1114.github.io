@@ -6,8 +6,22 @@
     <description>Recent content on Ying-Shan Chen@TW ~ $</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 28 May 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Ikebana Art 生け花</title>
+      <link>http://localhost:1313/gallery/flower/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/gallery/flower/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>My Barista Log</title>
+      <link>http://localhost:1313/gallery/barista/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/gallery/barista/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Flocking</title>
       <link>http://localhost:1313/projects/projects_cg/flocking/</link>
@@ -191,7 +205,7 @@
       <description></description>
     </item>
     <item>
-      <title>My Travel Log</title>
+      <title>My Travel Path</title>
       <link>http://localhost:1313/gallery/picture/</link>
       <pubDate>Sun, 30 Jun 2024 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/gallery/picture/</guid>
