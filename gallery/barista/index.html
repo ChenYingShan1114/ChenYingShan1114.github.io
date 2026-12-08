@@ -144,12 +144,13 @@ layui.use('element', function(){
   .latte-item.frozen:not(.flipped) .latte-inner { transform:scale(1.08); }
   .latte-face { position:absolute; inset:0; border-radius:50%; display:flex; align-items:center; justify-content:center;
     backface-visibility:hidden; -webkit-backface-visibility:hidden; }
-  .latte-front img { width:100%; height:100%; object-fit:contain; pointer-events:none; user-select:none;
-    filter:drop-shadow(0 4px 6px rgba(0,0,0,.2)); }
+  .latte-front img, .latte-front canvas { width:100%; height:100%; object-fit:contain; pointer-events:none; user-select:none;
+    filter:drop-shadow(0 6px 8px rgba(0,0,0,.28)); }
   .latte-back { transform:rotateY(180deg); flex-direction:column; text-align:center; padding:10%;
     background:var(--latte-back); color:var(--latte-back-ink); box-shadow:0 6px 14px rgba(0,0,0,.3); }
   .latte-back b { font-size:clamp(14px,2.2vw,20px); }
   .latte-back span { font-size:clamp(11px,1.6vw,14px); opacity:.8; margin-top:4px; }
+
   /* ===== 遊戲：開始視窗、恭喜提示、彩帶 ===== */
   .latte-ui { position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
     background:rgba(0,0,0,.35); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); padding:16px; }
@@ -196,6 +197,28 @@ layui.use('element', function(){
   const size = () => Math.max(90, Math.min(170, Math.min(W, H) / 3.2));
   const MIN = reduce ? 25 : 55, MAX = 260;
 
+  /* 去除照片背景殘留的「幾乎透明」像素（手機上會看到方形邊界）。
+     透明度低於 ALPHA_CUT（0~255）的像素會被完全清掉。
+     方形邊界還看得到就調大（例如 100），杯緣被吃掉就調小。 */
+  const ALPHA_CUT = 70, MAX_PX = 600;
+  function cleanEdges(img) {
+    const run = () => {
+      try {
+        const k = Math.min(1, MAX_PX / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        const g = c.getContext("2d");
+        g.drawImage(img, 0, 0, c.width, c.height);
+        const d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+        for (let i = 3; i < p.length; i += 4) if (p[i] < ALPHA_CUT) p[i] = 0;
+        g.putImageData(d, 0, 0);
+        c.setAttribute("role", "img"); c.setAttribute("aria-label", img.alt);
+        img.replaceWith(c);
+      } catch (e) { /* 失敗就保留原圖 */ }
+    };
+    if (img.complete && img.naturalWidth) run(); else img.addEventListener("load", run, { once: true });
+  }
+
   /* ---------- 遊戲狀態與介面 ---------- */
   let playing = false, found = false;
 
@@ -203,7 +226,7 @@ layui.use('element', function(){
   ui.className = "latte-ui";
   ui.setAttribute("role", "dialog");
   ui.setAttribute("aria-modal", "true");
-  ui.setAttribute("aria-label", "遊戲說明");
+  ui.setAttribute("aria-label", "How to play");
   ui.innerHTML =
     '<div class="latte-card">' +
       '<h2>Find the Americano latte art!</h2>' +
@@ -281,10 +304,11 @@ layui.use('element', function(){
     el.style.width = el.style.height = d + "px";
     el.innerHTML =
       '<div class="latte-inner">' +
-        '<div class="latte-face latte-front"><img src="' + BASE + w.file + '" alt="' + w.drink + '｜' + w.pattern + '拉花"></div>' +
+        '<div class="latte-face latte-front"><img src="' + BASE + w.file + '" alt="' + w.drink + ' - ' + w.pattern + ' latte art"></div>' +
         '<div class="latte-face latte-back"><b>' + w.drink + '</b><span>' + w.pattern + '</span></div>' +
       '</div>';
     stage.appendChild(el);
+    cleanEdges(el.querySelector("img"));
     const a = Math.random() * Math.PI * 2, s = (reduce ? 40 : 90) + Math.random() * 60;
     const it = { el: el, r: r, m: r * r, hover: false, flipped: false,
       isTarget: String(w.drink).toLowerCase() === TARGET,
