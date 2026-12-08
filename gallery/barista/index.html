@@ -145,12 +145,11 @@ layui.use('element', function(){
   .latte-face { position:absolute; inset:0; border-radius:50%; display:flex; align-items:center; justify-content:center;
     backface-visibility:hidden; -webkit-backface-visibility:hidden; }
   .latte-front img { width:100%; height:100%; object-fit:contain; pointer-events:none; user-select:none;
-    filter:drop-shadow(0 6px 8px rgba(0,0,0,.28)); }
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.2)); }
   .latte-back { transform:rotateY(180deg); flex-direction:column; text-align:center; padding:10%;
     background:var(--latte-back); color:var(--latte-back-ink); box-shadow:0 6px 14px rgba(0,0,0,.3); }
   .latte-back b { font-size:clamp(14px,2.2vw,20px); }
   .latte-back span { font-size:clamp(11px,1.6vw,14px); opacity:.8; margin-top:4px; }
-
   /* ===== 遊戲：開始視窗、恭喜提示、彩帶 ===== */
   .latte-ui { position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
     background:rgba(0,0,0,.35); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); padding:16px; }
